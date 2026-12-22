@@ -4225,7 +4225,7 @@ mod tests {
         //     must never appear (they are only emitted by L210/L216). ---
         const SA2: u8 = 56;
         const SA3: u8 = 57;
-        let alphabet: [u8; 4] = [b'A', b'B', b'a', b'b']; // 2 set-A, 2 set-B
+        let alphabet: [u8; 4] = *b"ABab"; // 2 set-A, 2 set-B
         let mut buf = Vec::new();
         for len in 1..=4usize {
             let mut idx = vec![0usize; len];
