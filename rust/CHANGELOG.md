@@ -4,6 +4,22 @@ All notable changes to bwipp-rs are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-22
+
+Maintenance release: no API or barcode-output changes.
+
+### Security
+- Refreshed `Cargo.lock`, moving `serde_json` (a development-only dependency,
+  via `wasm-bindgen-test`) to 1.0.157 to clear RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650 and RUSTSEC-2026-0659, and replacing the yanked
+  `pin-project-lite` 0.2.17.
+
+### Changed
+- Updated the remaining locked dependencies to their latest compatible
+  versions. `qrcode` (0.14.1), `datamatrix` (0.3.2) and `image` (0.25.9) are
+  deliberately held; the MSRV stays at rust 1.85.
+- Fixed two lints reported by clippy 1.100 (no behaviour change).
+
 ## [0.1.1] - 2026-05-30
 
 ### Fixed
@@ -29,5 +45,6 @@ or other external runtime — a single library + CLI + WebAssembly bundle.
   binding exposing `renderSvg` / `renderPng` / `listSymbologies`.
 - `#![forbid(unsafe_code)]` in the core library.
 
+[0.1.2]: https://github.com/erdzan12/bwipp-rs/releases/tag/v0.1.2
 [0.1.1]: https://github.com/erdzan12/bwipp-rs/releases/tag/v0.1.1
 [0.1.0]: https://github.com/erdzan12/bwipp-rs/releases/tag/v0.1.0

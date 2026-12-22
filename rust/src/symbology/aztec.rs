@@ -1236,18 +1236,13 @@ pub(crate) fn bit_stuff(msgbits: &[bool], bps: u8) -> Vec<u32> {
         if remaining >= bps_u {
             let pre = &msgbits[m..m + bpm1];
             let actual_next = msgbits[m + bpm1];
-            let cwf;
-            let advance;
-            if pre.iter().all(|&b| !b) {
-                cwf = true;
-                advance = bpm1;
+            let (cwf, advance) = if pre.iter().all(|&b| !b) {
+                (true, bpm1)
             } else if pre.iter().all(|&b| b) {
-                cwf = false;
-                advance = bpm1;
+                (false, bpm1)
             } else {
-                cwf = actual_next;
-                advance = bps_u;
-            }
+                (actual_next, bps_u)
+            };
             let mut v: u32 = 0;
             for &b in pre {
                 v = (v << 1) | (b as u32);
